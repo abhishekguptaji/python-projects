@@ -1,22 +1,21 @@
 import json
 def load_data():
   try:
-    with open('youtube.txt','r') as file:
+    with open('YoutubeData.txt','r') as file:
       test = json.load(file)
-      print(test)
+      # print(test)
       return test
   except FileNotFoundError:
     return []
   
 def save_data_helper(videos):
-  with open('youtube.txt','w') as file:
+  with open('YoutubeData.txt','w') as file:
     json.dump(videos,file) 
 
 def list_all_videos(videos):
   print("\n")
   print("*" * 40)
   for index,video in enumerate(videos,start=1):
-   
     print(f"{index}. {video['name']}, Duration: {video['time']}")
   print("\n")
   print("*" * 40)
@@ -27,11 +26,9 @@ def add_video(videos):
   videos.append({'name':name,'time':time})
   save_data_helper(videos)
 
-
-
 def update_video(videos):
   list_all_videos(videos)
-  index = int(input("Enter the video number to update"))
+  index = int(input("Enter the video number to update :"))
   if 1<=index <= len(videos):
     name = input("Enter the new video name:")
     time = input("Enter the new video time:")
@@ -48,8 +45,6 @@ def delete_video(videos):
     save_data_helper(videos)
   else:
     print("Invalid video index selected")  
-
-
 
 def main():
   videos = load_data()

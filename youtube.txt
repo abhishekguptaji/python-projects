@@ -1,2 +1,0 @@
-[{"name": "Python Basics", "time": "100 min"},
- {"name": "Advance DSA", "time": "780 min"}]
